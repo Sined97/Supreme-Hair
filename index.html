@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Supreme Hair | ¿Ya notaste el cambio?</title>
+  <meta name="description" content="Juego interactivo de sensibilización: Supreme Hair cambió. Y lo vas a notar." />
+  <style>
+    :root{
+      --bg:#0f1020;
+      --card:#151735;
+      --card2:#10122b;
+      --text:#f5f6ff;
+      --muted:#b8b9d6;
+      --brand:#8d4cff;
+      --pink:#ff4da6;
+      --aqua:#28d7d7;
+      --gold:#ffb21a;
+      --ok:#2ee59d;
+      --bad:#ff5a6a;
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --r:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 700px at 20% 0%, rgba(141,76,255,.25), transparent 60%),
+                  radial-gradient(1000px 600px at 100% 20%, rgba(40,215,215,.18), transparent 55%),
+                  radial-gradient(900px 500px at 70% 100%, rgba(255,77,166,.12), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .wrap{max-width:1100px; margin:0 auto; padding:18px;}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:14px 16px; border-radius: var(--r);
+      background: linear-gradient(135deg, rgba(21,23,53,.9), rgba(16,18,43,.8));
+      box-shadow: var(--shadow);
+      border:1px solid rgba(255,255,255,.08);
+      position:sticky; top:10px; z-index:10;
+      backdrop-filter: blur(10px);
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center;
+      min-width: 220px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:12px;
+      background: conic-gradient(from 180deg, var(--pink), var(--aqua), var(--gold), var(--pink));
+      box-shadow: 0 8px 18px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .brand h1{font-size:14px; margin:0; letter-spacing:.7px; text-transform:uppercase;}
+    .brand p{margin:0; font-size:12px; color:var(--muted)}
+    .pill{
+      padding:8px 12px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      font-size:12px; color:var(--muted);
+      display:flex; gap:8px; align-items:center;
+      white-space:nowrap;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;}
+    .dot.p{background:var(--pink)}
+    .dot.a{background:var(--aqua)}
+    .dot.g{background:var(--gold)}
+    .main{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:16px;
+    }
+    @media (max-width: 900px){
+      .main{grid-template-columns:1fr}
+      .brand{min-width:auto}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(21,23,53,.92), rgba(16,18,43,.88));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .card h2{margin:0 0 10px; font-size:18px}
+    .sub{color:var(--muted); font-size:13px; line-height:1.35}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      padding:12px 14px; border-radius:14px;
+      color:var(--text);
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      transition: transform .08s ease, background .15s ease, border .15s ease;
+      font-weight:650;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.10)}
+    .btn:active{transform: translateY(0px) scale(.99)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(141,76,255,.95), rgba(255,77,166,.75));
+      border:1px solid rgba(255,255,255,.18);
+    }
+    .btn.ghost{background:transparent}
+    .btn.small{padding:9px 12px; border-radius:12px; font-size:12px}
+    .kpi{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      margin-top:12px;
+    }
+    .kpi .box{
+      padding:12px; border-radius:16px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .kpi .val{font-size:22px; font-weight:800; margin:2px 0}
+    .kpi .lab{font-size:12px; color:var(--muted)}
+    .screen{
+      display:none;
+      animation: pop .18s ease;
+    }
+    .screen.active{display:block}
+    @keyframes pop{
+      from{transform:translateY(6px); opacity:.0}
+      to{transform:translateY(0); opacity:1}
+    }
+    .progress{
+      height:10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      overflow:hidden;
+      margin:14px 0 0;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--aqua), var(--brand), var(--pink));
+      transition: width .2s ease;
+    }
+    .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px}
+    @media (max-width:700px){ .grid2{grid-template-columns:1fr} }
+    .choice{
+      padding:14px;
+      border-radius:16px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      cursor:pointer;
+      position:relative;
+      min-height:120px;
+      overflow:hidden;
+    }
+    .choice strong{display:block; font-size:14px; margin-bottom:6px}
+    .choice span{color:var(--muted); font-size:12px}
+    .badge{
+      position:absolute; right:12px; top:12px;
+      padding:6px 10px; border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      font-size:12px; color:var(--muted)
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px; border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      font-size:12px; color:var(--muted);
+    }
+    .bottles{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;
+    }
+    .bottle{
+      width: 180px;
+      max-width: 48%;
+      min-width: 155px;
+      padding:12px;
+      border-radius:18px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      cursor: grab;
+      user-select:none;
+      position:relative;
+    }
+    .bottle:active{cursor:grabbing}
+    .bottle .cap{
+      width: 58px; height: 22px; border-radius: 10px;
+      margin: 0 auto 8px;
+      opacity:.95;
+    }
+    .bottle .body{
+      height: 96px; border-radius: 20px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      padding:10px; display:flex; flex-direction:column; justify-content:space-between;
+    }
+    .bottle .title{font-weight:900; letter-spacing:.6px; font-size:12px}
+    .bottle .variant{font-size:13px; font-weight:850}
+    .bottle .claim{font-size:11px; color:rgba(255,255,255,.86)}
+    .priceTag{
+      position:absolute; top:10px; left:10px;
+      font-weight:900; font-size:12px;
+      padding:6px 10px; border-radius:999px;
+      background: rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(6px);
+    }
+    .cap.pink{background: linear-gradient(135deg, rgba(255,77,166,.95), rgba(255,77,166,.45))}
+    .cap.aqua{background: linear-gradient(135deg, rgba(40,215,215,.95), rgba(40,215,215,.45))}
+    .cap.gold{background: linear-gradient(135deg, rgba(255,178,26,.95), rgba(255,178,26,.45))}
+    .dropzone{
+      margin-top:14px;
+      padding:14px;
+      border-radius:18px;
+      background: rgba(255,255,255,.05);
+      border:2px dashed rgba(255,255,255,.20);
+      min-height:120px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+    }
+    .dropzone.active{
+      border-color: rgba(46,229,157,.65);
+      background: rgba(46,229,157,.08);
+    }
+    .problemCard{
+      flex:1;
+      padding:14px;
+      border-radius:16px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .problemCard h3{margin:0 0 6px; font-size:14px}
+    .problemCard p{margin:0; color:var(--muted); font-size:12px; line-height:1.35}
+    .hint{
+      width:160px;
+      padding:12px;
+      border-radius:16px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      font-size:12px; color:var(--muted);
+    }
+    .toast{
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      color:var(--muted);
+      font-size:12px;
+      display:none;
+    }
+    .toast.show{display:block}
+    .toast.ok{border-color: rgba(46,229,157,.35); background: rgba(46,229,157,.10); color: rgba(230,255,246,.92)}
+    .toast.bad{border-color: rgba(255,90,106,.35); background: rgba(255,90,106,.10); color: rgba(255,235,238,.92)}
+    .final{
+      display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:14px;
+    }
+    @media (max-width:700px){ .final{grid-template-columns:1fr} }
+    .kv{
+      border-radius:18px;
+      padding:16px;
+      background: radial-gradient(400px 250px at 20% 20%, rgba(255,77,166,.22), transparent 55%),
+                  radial-gradient(420px 260px at 85% 35%, rgba(40,215,215,.20), transparent 55%),
+                  radial-gradient(420px 260px at 55% 100%, rgba(255,178,26,.16), transparent 55%),
+                  rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      position:relative;
+      overflow:hidden;
+    }
+    .kv h3{margin:0 0 8px; font-size:16px}
+    .kv p{margin:0; color:var(--muted); font-size:12px; line-height:1.35}
+    .kv .big{
+      margin-top:14px;
+      font-weight:950;
+      font-size:22px;
+      letter-spacing:.2px;
+    }
+    .kv .strip{
+      margin-top:12px;
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .tag{
+      padding:8px 10px; border-radius:999px;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.14);
+      font-size:12px; font-weight:800;
+    }
+    .tag.p{color:rgba(255,225,242,.95)}
+    .tag.a{color:rgba(219,255,255,.95)}
+    .tag.g{color:rgba(255,244,215,.95)}
+    /* PDV Mode */
+    .pdvOverlay{
+      display:none;
+      position:fixed; inset:0;
+      background: radial-gradient(1200px 700px at 20% 0%, rgba(141,76,255,.25), transparent 60%),
+                  radial-gradient(1000px 600px at 100% 20%, rgba(40,215,215,.18), transparent 55%),
+                  radial-gradient(900px 500px at 70% 100%, rgba(255,77,166,.12), transparent 55%),
+                  #0b0c18;
+      color:var(--text);
+      z-index:9999;
+    }
+    .pdvWrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:26px;
+      height:100%;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:center;
+    }
+    @media (max-width: 900px){
+      .pdvWrap{grid-template-columns:1fr}
+    }
+    .pdvCard{
+      border-radius: 26px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      padding:22px;
+    }
+    .pdvCard h1{margin:0 0 8px; font-size:34px; letter-spacing:.3px}
+    .pdvCard p{margin:0; color:var(--muted); font-size:16px; line-height:1.35}
+    .pdvHero{
+      margin-top:14px;
+      padding:18px;
+      border-radius: 22px;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .qrBox{
+      text-align:center;
+      padding:18px;
+      border-radius:22px;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .qrBox img{
+      width: 280px; max-width: 100%;
+      border-radius: 18px;
+      background:white;
+      padding:10px;
+    }
+    .qrBox .url{
+      margin-top:10px;
+      font-size:14px;
+      color:var(--muted);
+      word-break: break-all;
+    }
+    .pdvFooter{
+      margin-top:12px;
+      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      color:var(--muted); font-size:12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap" id="app">
+    <div class="topbar">
+      <div class="brand" aria-label="Supreme Hair">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Supreme Hair</h1>
+          <p>Juego: <strong>¿Ya notaste el cambio?</strong></p>
+        </div>
+      </div>
+
+      <div class="pill" id="modePill" title="Modo">
+        <span class="dot a"></span><span id="modeText">Digital</span>
+      </div>
+
+      <div class="pill" title="Precio objetivo">
+        <span class="dot g"></span> $10 MXN
+      </div>
+
+      <div class="row">
+        <button class="btn small ghost" id="btnRestart" type="button">Reiniciar</button>
+        <button class="btn small" id="btnShare" type="button">Compartir</button>
+      </div>
+    </div>
+
+    <div class="main">
+      <!-- LEFT: GAME -->
+      <section class="card" aria-label="Juego">
+        <h2 id="screenTitle">Lo vas a notar</h2>
+        <p class="sub" id="screenSubtitle">
+          Supreme Hair cambió. Y tu cabello lo va a notar. Completa el reto en menos de 90 segundos.
+        </p>
+
+        <div class="progress" aria-label="Progreso">
+          <div class="bar" id="progressBar"></div>
+        </div>
+
+        <!-- Screen 0: Start -->
+        <div class="screen active" id="scrStart">
+          <div class="grid2" style="margin-top:16px">
+            <div class="choice" id="startCard">
+              <span class="badge">60–90s</span>
+              <strong>¿Ya notaste el cambio?</strong>
+              <span>Identifica el nuevo look, elige el beneficio correcto y encuentra tu Supreme ideal.</span>
+              <div style="margin-top:12px" class="row">
+                <span class="chip"><span class="dot p"></span> Suavidad</span>
+                <span class="chip"><span class="dot a"></span> Anti-Frizz</span>
+                <span class="chip"><span class="dot g"></span> Brillo</span>
+              </div>
+            </div>
+
+            <div class="choice">
+              <span class="badge">$10</span>
+              <strong>Mismo precio. Nuevos resultados.</strong>
+              <span>La transformación se demuestra con beneficios claros y visibles. ¿Lista?</span>
+              <div style="margin-top:12px" class="row">
+                <button class="btn primary" id="btnStart" type="button">Empezar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen 1: Antes / Ahora -->
+        <div class="screen" id="scr1">
+          <div class="grid2">
+            <div class="choice" data-choice="antes">
+              <span class="badge">ANTES</span>
+              <strong>Empaque anterior</strong>
+              <span>Más genérico, menos especificación de beneficio y limitada exhibición en anaquel .</span>
+            </div>
+            <div class="choice" data-choice="ahora">
+              <span class="badge">AHORA</span>
+              <strong>Nuevo empaque</strong>
+              <span>Código de color + beneficio claro. Se entiende en segundos.</span>
+            </div>
+          </div>
+          <div class="toast" id="toast1"></div>
+          <div class="row" style="margin-top:14px; justify-content:space-between">
+            <span class="sub">Pregunta 1/4: ¿Cuál elegirías hoy?</span>
+            <button class="btn primary" id="btnNext1" type="button" disabled>Siguiente</button>
+          </div>
+        </div>
+
+        <!-- Screen 2: Drag & Drop (3 rounds) -->
+        <div class="screen" id="scr2">
+          <div class="sub">
+            Pregunta 2/4: Arrastra la botella que resuelve mejor el problema.
+            <strong>Tip:</strong> piensa como en el anaquel: beneficio claro = decisión rápida.
+          </div>
+
+          <div class="bottles" aria-label="Botellas">
+            <div class="bottle" draggable="true" data-variant="suavidad" id="bSuavidad">
+              <div class="priceTag">$10</div>
+              <div class="cap pink"></div>
+              <div class="body">
+                <div class="title">SUPREME HAIR</div>
+                <div class="variant" style="color:rgba(255,225,242,.95)">SUPREME SUAVIDAD</div>
+                <div class="claim">Cabello suave desde el primer lavado</div>
+              </div>
+            </div>
+
+            <div class="bottle" draggable="true" data-variant="antifrizz" id="bAnti">
+              <div class="priceTag">$10</div>
+              <div class="cap aqua"></div>
+              <div class="body">
+                <div class="title">SUPREME HAIR</div>
+                <div class="variant" style="color:rgba(219,255,255,.95)">SUPREME ANTI-FRIZZ</div>
+                <div class="claim">Controla el frizz todo el día</div>
+              </div>
+            </div>
+
+            <div class="bottle" draggable="true" data-variant="brillo" id="bBrillo">
+              <div class="priceTag">$10</div>
+              <div class="cap gold"></div>
+              <div class="body">
+                <div class="title">SUPREME HAIR</div>
+                <div class="variant" style="color:rgba(255,244,215,.95)">SUPREME BRILLO</div>
+                <div class="claim">Brillo que sí se nota</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dropzone" id="dropzone" aria-label="Zona de respuesta">
+            <div class="problemCard">
+              <h3 id="problemTitle">Problema:</h3>
+              <p id="problemText">—</p>
+            </div>
+            <div class="hint">
+              <div><strong>Ronda:</strong> <span id="round">1</span>/3</div>
+              <div style="margin-top:6px"><strong>Arrastra</strong> una botella aquí.</div>
+              <div style="margin-top:6px"><span class="chip"><span class="dot p"></span> Suavidad</span></div>
+              <div style="margin-top:6px"><span class="chip"><span class="dot a"></span> Anti-Frizz</span></div>
+              <div style="margin-top:6px"><span class="chip"><span class="dot g"></span> Brillo</span></div>
+            </div>
+          </div>
+
+          <div class="toast" id="toast2"></div>
+
+          <div class="row" style="margin-top:14px; justify-content:space-between">
+            <span class="sub">Puntaje: <strong id="scoreLive">0</strong></span>
+            <button class="btn primary" id="btnNext2" type="button" disabled>Siguiente</button>
+          </div>
+        </div>
+
+        <!-- Screen 3: Result demo -->
+        <div class="screen" id="scr3">
+          <div class="final">
+            <div class="kv">
+              <h3>Lo vas a notar</h3>
+              <p>Nuevo look + beneficios claros. La transformación se demuestra.</p>
+              <div class="big" id="resultLine">Resultados que sí se notan.</div>
+              <div class="strip">
+                <span class="tag p">Suavidad</span>
+                <span class="tag a">Anti-Frizz</span>
+                <span class="tag g">Brillo</span>
+              </div>
+            </div>
+            <div class="kv">
+              <h3>¿Qué aprendiste?</h3>
+              <p id="learnLine">
+                Cuando el beneficio es claro en el empaque, la decisión en tienda es más rápida.
+              </p>
+              <div style="margin-top:12px" class="row">
+                <span class="chip">Mismo precio: <strong>$10</strong></span>
+                <span class="chip">Nueva lectura en anaquel</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:14px; justify-content:space-between">
+            <span class="sub">Pregunta 3/4: Confirmación de transformación</span>
+            <button class="btn primary" id="btnNext3" type="button">Siguiente</button>
+          </div>
+        </div>
+
+        <!-- Screen 4: Choose your Supreme -->
+        <div class="screen" id="scr4">
+          <div class="sub">
+            Pregunta 4/4: Elige tu Supreme ideal para tu día a día.
+          </div>
+          <div class="grid2" style="margin-top:14px">
+            <div class="choice" data-final="suavidad">
+              <span class="badge" style="border-color:rgba(255,77,166,.35)">SUAVIDAD</span>
+              <strong>Supreme Suavidad</strong>
+              <span>Cabello suave desde el primer lavado.</span>
+            </div>
+            <div class="choice" data-final="antifrizz">
+              <span class="badge" style="border-color:rgba(40,215,215,.35)">ANTI-FRIZZ</span>
+              <strong>Supreme Anti-Frizz</strong>
+              <span>Controla el frizz todo el día.</span>
+            </div>
+            <div class="choice" data-final="brillo">
+              <span class="badge" style="border-color:rgba(255,178,26,.35)">BRILLO</span>
+              <strong>Supreme Brillo</strong>
+              <span>Brillo que sí se nota.</span>
+            </div>
+            <div class="choice">
+              <span class="badge">$10</span>
+              <strong>Mismo precio. Nuevos resultados.</strong>
+              <span>Ahora ya sabes cuál elegir en el anaquel.</span>
+            </div>
+          </div>
+
+          <div class="toast" id="toast4"></div>
+
+          <div class="row" style="margin-top:14px; justify-content:space-between">
+            <span class="sub">Puntaje final: <strong id="scoreFinal">0</strong></span>
+            <button class="btn primary" id="btnFinish" type="button" disabled>Finalizar</button>
+          </div>
+        </div>
+
+        <!-- Screen 5: End -->
+        <div class="screen" id="scrEnd">
+          <h2 style="margin-top:8px">¡Listo! Ya notaste el cambio ✅</h2>
+          <p class="sub" id="endCopy">
+            Supreme Hair se transformó: nuevo look, beneficios claros y resultados que sí se notan.
+          </p>
+
+          <div class="kpi">
+            <div class="box">
+              <div class="lab">Tu puntaje</div>
+              <div class="val" id="endScore">0</div>
+              <div class="lab">(+10 correcto / -5 incorrecto)</div>
+            </div>
+            <div class="box">
+              <div class="lab">Tu Supreme ideal</div>
+              <div class="val" id="endPick">—</div>
+              <div class="lab">Elegido por ti</div>
+            </div>
+            <div class="box">
+              <div class="lab">Mensaje</div>
+              <div class="val" style="font-size:16px" id="endMsg">Lo vas a notar</div>
+              <div class="lab">$10 MXN</div>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:14px; justify-content:space-between">
+            <button class="btn" id="btnReplay" type="button">Volver a jugar</button>
+            <button class="btn primary" id="btnFindStore" type="button">Buscarlo en mi tienda</button>
+          </div>
+
+          <p class="sub" style="margin-top:12px">
+            *Tip PDV:* Busca el color del beneficio que necesitas: <strong>Rosa</strong> (Suavidad), <strong>Aqua</strong> (Anti-Frizz), <strong>Dorado</strong> (Brillo).
+          </p>
+        </div>
+      </section>
+
+      <!-- RIGHT: INFO / HELP -->
+      <aside class="card" aria-label="Información">
+        <h2>Campaña: “Lo vas a notar”</h2>
+        <p class="sub">
+          Este juego está diseñado para sensibilizar: que el consumidor <strong>note la transformación</strong> de Supreme Hair y entienda el beneficio en segundos.
+        </p>
+
+        <div class="kpi">
+          <div class="box">
+            <div class="lab">Rondas</div>
+            <div class="val">4</div>
+            <div class="lab">Flow completo</div>
+          </div>
+          <div class="box">
+            <div class="lab">Formato</div>
+            <div class="val">Mobile</div>
+            <div class="lab">Digital + PDV</div>
+          </div>
+          <div class="box">
+            <div class="lab">Precio</div>
+            <div class="val">$10</div>
+            <div class="lab">Bajo desembolso</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="sub">
+          <strong>Cómo usar en PDV</strong>
+          <ol style="margin:10px 0 0; padding-left:18px; color:var(--muted); line-height:1.45">
+            <li>Abre: <code>mode=pdv</code> en cualquier dispositivo</li>
+            <li>Escanea el QR y descubre nuestro Re-Fresh</li>
+            <li>Lee cada pregunta que aparezca abajo de la línea de avance</li>
+          </ol>
+        </div>
+
+        <div style="margin-top:14px" class="row">
+          <span class="chip">🔒 Sin login</span>
+          <span class="chip">⚡ Ligero</span>
+          <span class="chip">📌 PDV-friendly</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- PDV Overlay -->
+  <div class="pdvOverlay" id="pdvOverlay" aria-hidden="true">
+    <div class="pdvWrap">
+      <div class="pdvCard">
+        <h1>¿Ya notaste el cambio?</h1>
+        <p>Supreme Hair se transformó. Escanea y juega en tu celular.</p>
+        <div class="pdvHero">
+          <div style="font-weight:950; font-size:26px; margin-bottom:8px">Lo vas a notar</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <span class="tag p">Suavidad</span>
+            <span class="tag a">Anti-Frizz</span>
+            <span class="tag g">Brillo</span>
+            <span class="tag" style="color:rgba(255,255,255,.92)">$10 MXN</span>
+          </div>
+          <p style="margin-top:10px; color:var(--muted)">
+            Elige el beneficio correcto como en el anaquel. Tiempo: 60–90s.
+          </p>
+        </div>
+
+        <div class="pdvFooter">
+          <span id="pdvStatus">Modo PDV activo · Auto-reset por inactividad</span>
+          <span>Supreme Hair · Campaña “Lo vas a notar”</span>
+        </div>
+      </div>
+
+      <div class="qrBox pdvCard">
+        <h2 style="margin:0 0 10px">Escanea para jugar</h2>
+        <img id="qrImg" alt="QR para abrir el juego" />
+        <div class="url" id="qrUrl">—</div>
+        <div class="row" style="margin-top:12px; justify-content:center">
+          <button class="btn small" id="btnPdvReload" type="button">Actualizar QR</button>
+          <button class="btn small ghost" id="btnPdvExit" type="button">Salir de PDV</button>
+        </div>
+        <p class="sub" style="margin-top:10px">
+          *Nota:* El QR usa un generador por URL de imagen. Si requieres 100% offline, dímelo y te paso versión con QR embebido.
+        </p>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ---------- Config ----------
+  const PRICE = "$10 MXN";
+  const SCORE_CORRECT = 10;
+  const SCORE_WRONG = -5;
+  const INACTIVITY_RESET_MS = 60000; // PDV: 60s reset
+  const IS_PDV = new URLSearchParams(location.search).get("mode") === "pdv";
+
+  // Variants mapping
+  const VARIANTS = {
+    suavidad: { label:"Supreme Suavidad", color:"pink", claim:"Cabello suave desde el primer lavado" },
+    antifrizz:{ label:"Supreme Anti-Frizz", color:"aqua", claim:"Controla el frizz todo el día" },
+    brillo:   { label:"Supreme Brillo", color:"gold", claim:"Brillo que sí se nota" }
+  };
+
+  // Problems (3 rounds) — align to the case
+  const PROBLEMS = [
+    { id:"p1", text:"Tengo frizz todo el día y el clima lo empeora.", answer:"antifrizz" },
+    { id:"p2", text:"Mi cabello se siente áspero; quiero suavidad inmediata.", answer:"suavidad" },
+    { id:"p3", text:"Lo noto opaco: quiero brillo visible desde el primer lavado.", answer:"brillo" }
+  ];
+
+  // ---------- Elements ----------
+  const modeText = document.getElementById("modeText");
+  const modePill = document.getElementById("modePill");
+  const btnShare = document.getElementById("btnShare");
+  const btnRestart = document.getElementById("btnRestart");
+
+  const screens = {
+    start: document.getElementById("scrStart"),
+    s1: document.getElementById("scr1"),
+    s2: document.getElementById("scr2"),
+    s3: document.getElementById("scr3"),
+    s4: document.getElementById("scr4"),
+    end: document.getElementById("scrEnd"),
+  };
+  const progressBar = document.getElementById("progressBar");
+
+  const toast1 = document.getElementById("toast1");
+  const toast2 = document.getElementById("toast2");
+  const toast4 = document.getElementById("toast4");
+
+  const btnStart = document.getElementById("btnStart");
+  const btnNext1 = document.getElementById("btnNext1");
+  const btnNext2 = document.getElementById("btnNext2");
+  const btnNext3 = document.getElementById("btnNext3");
+  const btnFinish = document.getElementById("btnFinish");
+  const btnReplay = document.getElementById("btnReplay");
+  const btnFindStore = document.getElementById("btnFindStore");
+
+  const roundEl = document.getElementById("round");
+  const problemText = document.getElementById("problemText");
+  const scoreLive = document.getElementById("scoreLive");
+  const scoreFinal = document.getElementById("scoreFinal");
+
+  const endScore = document.getElementById("endScore");
+  const endPick = document.getElementById("endPick");
+  const endMsg = document.getElementById("endMsg");
+
+  // PDV overlay
+  const pdvOverlay = document.getElementById("pdvOverlay");
+  const qrImg = document.getElementById("qrImg");
+  const qrUrlEl = document.getElementById("qrUrl");
+  const btnPdvReload = document.getElementById("btnPdvReload");
+  const btnPdvExit = document.getElementById("btnPdvExit");
+
+  // ---------- State ----------
+  const state = {
+    step: 0,
+    score: 0,
+    picked: null,
+    s1choice: null,
+    round: 0,
+    problems: shuffle([...PROBLEMS]),
+    roundAnswered: false,
+    lastActivity: Date.now(),
+  };
+
+  // ---------- Helpers ----------
+  function $(sel, root=document){ return root.querySelector(sel); }
+  function $all(sel, root=document){ return [...root.querySelectorAll(sel)]; }
+  function setToast(el, type, msg){
+    el.className = "toast show " + (type || "");
+    el.textContent = msg;
+  }
+  function clearToast(el){
+    el.className = "toast";
+    el.textContent = "";
+  }
+  function shuffle(arr){
+    for (let i = arr.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+  function clamp(n,min,max){ return Math.max(min, Math.min(max, n)); }
+
+  function setProgress(step){
+    // steps: start(0), s1(1), s2(2), s3(3), s4(4), end(5)
+    const pct = [0, 25, 55, 75, 95, 100][step] ?? 0;
+    progressBar.style.width = pct + "%";
+  }
+
+  function showScreen(name){
+    Object.values(screens).forEach(s => s.classList.remove("active"));
+    screens[name].classList.add("active");
+  }
+
+  function resetGame(){
+    state.step = 0;
+    state.score = 0;
+    state.picked = null;
+    state.s1choice = null;
+    state.round = 0;
+    state.problems = shuffle([...PROBLEMS]);
+    state.roundAnswered = false;
+
+    // UI resets
+    btnNext1.disabled = true;
+    btnNext2.disabled = true;
+    btnFinish.disabled = true;
+    scoreLive.textContent = "0";
+    scoreFinal.textContent = "0";
+    roundEl.textContent = "1";
+    problemText.textContent = "—";
+    clearToast(toast1);
+    clearToast(toast2);
+    clearToast(toast4);
+
+    setProgress(0);
+    showScreen("start");
+  }
+
+  function addScore(delta){
+    state.score += delta;
+    state.score = clamp(state.score, -999, 999);
+    scoreLive.textContent = String(state.score);
+    scoreFinal.textContent = String(state.score);
+  }
+
+  // ---------- Screen 1 logic ----------
+  function initScreen1(){
+    const choices = $all("#scr1 .choice[data-choice]");
+    choices.forEach(c => {
+      c.addEventListener("click", () => {
+        state.s1choice = c.dataset.choice;
+        choices.forEach(x => x.style.outline = "none");
+        c.style.outline = "2px solid rgba(46,229,157,.75)";
+        setToast(toast1, "ok", "✨Moderni-Zate: Nuestro nuevo empaque te ayuda a que sea más clara la decisión de compra desde el anaquel.");
+        addScore(SCORE_CORRECT);
+        btnNext1.disabled = false;
+      }, {passive:true});
+    });
+  }
+
+  // ---------- Screen 2: Drag & Drop ----------
+  const dropzone = document.getElementById("dropzone");
+  const bottles = $all(".bottle");
+
+  function startRound(){
+    state.roundAnswered = false;
+    btnNext2.disabled = true;
+
+    const prob = state.problems[state.round];
+    roundEl.textContent = String(state.round + 1);
+    problemText.textContent = prob.text;
+
+    clearToast(toast2);
+
+    // visual reset
+    bottles.forEach(b => b.style.outline = "none");
+  }
+
+  function initDragDrop(){
+    bottles.forEach(b => {
+      b.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData("text/plain", b.dataset.variant);
+        e.dataTransfer.effectAllowed = "move";
+        touchActivity();
+      });
+    });
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("active");
+      e.dataTransfer.dropEffect = "move";
+      touchActivity();
+    });
+
+    dropzone.addEventListener("dragleave", () => {
+      dropzone.classList.remove("active");
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("active");
+      touchActivity();
+
+      if (state.roundAnswered) return;
+
+      const variant = e.dataTransfer.getData("text/plain");
+      const prob = state.problems[state.round];
+
+      const bottleEl = document.querySelector(`.bottle[data-variant="${variant}"]`);
+      if (bottleEl) bottleEl.style.outline = "2px solid rgba(255,255,255,.14)";
+
+      if (variant === prob.answer){
+        setToast(toast2, "ok", "✅ ¡Bien! Beneficio correcto. Eso es lo que debe leerse en el empaque.");
+        addScore(SCORE_CORRECT);
+      } else {
+        setToast(toast2, "bad", `❌ Casi. Para este problema, la mejor opción es: ${VARIANTS[prob.answer].label}.`);
+        addScore(SCORE_WRONG);
+      }
+
+      state.roundAnswered = true;
+      btnNext2.disabled = false;
+    });
+  }
+
+  // ---------- Screen 4: Final pick ----------
+  function initFinalPick(){
+    const options = $all("#scr4 .choice[data-final]");
+    options.forEach(c => {
+      c.addEventListener("click", () => {
+        state.picked = c.dataset.final;
+        options.forEach(x => x.style.outline = "none");
+        c.style.outline = "2px solid rgba(46,229,157,.75)";
+        setToast(toast4, "ok", `✅ Elegiste: ${VARIANTS[state.picked].label}.`);
+        btnFinish.disabled = false;
+        touchActivity();
+      }, {passive:true});
+    });
+  }
+
+  // ---------- End screen ----------
+  function finish(){
+    endScore.textContent = String(state.score);
+    endPick.textContent = state.picked ? VARIANTS[state.picked].label : "—";
+    endMsg.textContent = "Lo vas a notar";
+    // persist lightweight stats
+    try{
+      localStorage.setItem("supreme_game_last", JSON.stringify({
+        ts: Date.now(),
+        score: state.score,
+        picked: state.picked
+      }));
+    }catch(_){}
+    showScreen("end");
+    setProgress(5);
+  }
+
+  // ---------- Navigation ----------
+  function goStep(step){
+    state.step = step;
+    setProgress(step);
+
+    if (step === 1){
+      showScreen("s1");
+    } else if (step === 2){
+      showScreen("s2");
+      state.round = 0;
+      startRound();
+    } else if (step === 3){
+      showScreen("s3");
+    } else if (step === 4){
+      showScreen("s4");
+      scoreFinal.textContent = String(state.score);
+    } else {
+      showScreen("start");
+    }
+  }
+
+  // Buttons
+  btnStart.addEventListener("click", () => { touchActivity(); goStep(1); }, {passive:true});
+  btnNext1.addEventListener("click", () => { touchActivity(); goStep(2); }, {passive:true});
+
+  btnNext2.addEventListener("click", () => {
+    touchActivity();
+    // next round or next screen
+    if (state.round < 2){
+      state.round++;
+      startRound();
+      state.roundAnswered = false;
+      btnNext2.disabled = true;
+    } else {
+      goStep(3);
+    }
+  });
+
+  btnNext3.addEventListener("click", () => { touchActivity(); goStep(4); }, {passive:true});
+  btnFinish.addEventListener("click", () => { touchActivity(); finish(); }, {passive:true});
+  btnReplay.addEventListener("click", () => { touchActivity(); resetGame(); }, {passive:true});
+
+  btnFindStore.addEventListener("click", () => {
+    touchActivity();
+    alert("Tip: búscalo en tu tienda de confianza. Identifica el color del beneficio (Rosa/Aqua/Dorado) y el precio $10.");
+  }, {passive:true});
+
+  btnRestart.addEventListener("click", () => { touchActivity(); resetGame(); }, {passive:true});
+
+  // Share (digital)
+  btnShare.addEventListener("click", async () => {
+    touchActivity();
+    const url = getDigitalUrl();
+    const text = "Supreme Hair cambió. Juega “¿Ya notaste el cambio?” y elige tu beneficio.";
+    try{
+      if (navigator.share){
+        await navigator.share({title:"Supreme Hair", text, url});
+      } else {
+        await navigator.clipboard.writeText(url);
+        alert("Link copiado: " + url);
+      }
+    }catch(_){
+      // ignore
+    }
+  });
+
+  // ---------- PDV Mode ----------
+  function getDigitalUrl(){
+    // same path, but ensure no mode=pdv
+    const u = new URL(location.href);
+    u.searchParams.delete("mode");
+    // mark it as digital if you want tracking
+    u.searchParams.set("src", "pdv");
+    return u.toString();
+  }
+
+  function renderPdv(){
+    modeText.textContent = "PDV";
+    modePill.innerHTML = `<span class="dot g"></span><span id="modeText">PDV</span>`;
+    pdvOverlay.style.display = "block";
+    pdvOverlay.setAttribute("aria-hidden","false");
+
+    const url = getDigitalUrl();
+    qrUrlEl.textContent = url;
+
+    // QR image generator via URL (simple & reliable). If offline required, tell me and I embed QR generator.
+    // Using quickchart.io QR endpoint (image) - no script, just an IMG.
+    // If your environment blocks external, we’ll switch to offline QR.
+    const qrImgUrl = "https://quickchart.io/qr?size=360&text=" + encodeURIComponent(url);
+    qrImg.src = qrImgUrl;
+
+    // in PDV we keep the game hidden behind overlay, but still reset on inactivity
+    resetGame();
+    startInactivityWatcher();
+  }
+
+  btnPdvReload?.addEventListener("click", () => {
+    const url = getDigitalUrl();
+    qrUrlEl.textContent = url;
+    qrImg.src = "https://quickchart.io/qr?size=360&text=" + encodeURIComponent(url) + "&t=" + Date.now();
+  });
+
+  btnPdvExit?.addEventListener("click", () => {
+    // Exit PDV by removing mode param
+    const u = new URL(location.href);
+    u.searchParams.delete("mode");
+    location.href = u.toString();
+  });
+
+  // ---------- Inactivity reset for PDV ----------
+  function touchActivity(){
+    state.lastActivity = Date.now();
+  }
+  ["click","touchstart","mousemove","keydown"].forEach(evt => {
+    window.addEventListener(evt, touchActivity, {passive:true});
+  });
+
+  function startInactivityWatcher(){
+    setInterval(() => {
+      const idle = Date.now() - state.lastActivity;
+      if (idle > INACTIVITY_RESET_MS){
+        // reset kiosk interaction
+        resetGame();
+        // keep overlay as attract screen
+        state.lastActivity = Date.now();
+      }
+    }, 1500);
+  }
+
+  // ---------- Init ----------
+  initScreen1();
+  initDragDrop();
+  initFinalPick();
+  resetGame();
+
+  if (IS_PDV){
+    renderPdv();
+  } else {
+    modeText.textContent = "Digital";
+  }
+
+})();
+</script>
+</body>
+</html>
